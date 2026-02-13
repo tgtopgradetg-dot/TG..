@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP GRADE – Business Upgrade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <style>
+        :root {
+            --c1: #3ef3ff;
+            --c2: #32ff7e;
+            --c3: #ffd44d;
+            --c4: #0abde3;
+            --dark1: #020617;
+            --dark2: #000814;
+            --glass: rgba(255, 255, 255, .06);
+            --glass-strong: rgba(255, 255, 255, .12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at top, var(--dark1), var(--dark2));
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        #stars, #stars2, #stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        #stars {
+            background-image: radial-gradient(circle, rgba(62, 243, 255, .4) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: moveStars 100s linear infinite;
+        }
+
+        #stars2 {
+            background-image: radial-gradient(circle, rgba(10, 189, 227, .3) 1.5px, transparent 1.5px);
+            background-size: 200px 200px;
+            animation: moveStars 150s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-2000px); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: rgba(0, 0, 0, .6);
+            backdrop-filter: blur(15px);
+            z-index: 999;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-top {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--c1);
+            text-shadow: 0 0 20px var(--c1);
+        }
+
+        .logo-grade {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--c3);
+            text-shadow: 0 0 20px var(--c3);
+        }
+
+        .arrow {
+            width: 30px;
+            height: 50px;
+            position: relative;
+            filter: drop-shadow(0 0 10px orange);
+            animation: bounce 2s infinite;
+        }
+
+        .arrow:before {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ff9f1a, #ff3838, #ff9f1a);
+            clip-path: polygon(50% 0, 100% 40%, 70% 40%, 70% 100%, 30% 100%, 30% 40%, 0% 40%);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            opacity: .8;
+            transition: .3s;
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            height: 2px;
+            width: 0;
+            background: var(--c1);
+            transition: .3s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--c1);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        /* Cart Icon */
+        .cart-wrapper {
+            position: relative;
+            margin-right: 20px;
+            cursor: pointer;
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .cart-wrapper:hover {
+            background: var(--glass-strong);
+            transform: scale(1.1);
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            color: var(--c1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--c3);
+            color: #000;
+            font-size: 12px;
+            font-weight: 900;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--c3);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 10% 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            line-height: 1.1;
+            background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(62,243,255,0.2); }
+            to { text-shadow: 0 0 30px rgba(62,243,255,0.5); }
+        }
+
+        .hero .sub-title {
+            font-size: clamp(20px, 4vw, 32px);
+            color: var(--c2);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: .8;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            transition: .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .primary {
+            background: linear-gradient(90deg, var(--c1), var(--c2));
+            color: #000;
+            box-shadow: 0 10px 30px rgba(62, 243, 255, 0.3);
+        }
+
+        .secondary {
+            background: transparent;
+            border: 2px solid var(--c1);
+            color: var(--c1);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(62, 243, 255, 0.4);
+        }
+
+        section {
+            padding: 100px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: clamp(36px, 6vw, 54px);
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, #fff, var(--c1));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 40px;
+            position: relative;
+            transition: .5s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            background: var(--glass-strong);
+            border-color: var(--c1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .card i.main-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--c1);
+            transition: .3s;
+        }
+
+        .card:hover i.main-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--c2);
+        }
+
+        .info-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--c1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 900;
+            color: var(--c1);
+            transition: .3s;
+        }
+
+        .info-btn:hover {
+            background: var(--c1);
+            color: #000;
+        }
+
+        .desc-box {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: .6s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+
+        .desc-box.show {
+            max-height: 250px;
+            opacity: 1;
+            margin-top: 25px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 15px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--c2), var(--c1));
+            color: #000;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+            margin-top: 15px;
+        }
+
+        .add-to-cart:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        /* Star Animation from Button */
+        .shooting-star {
+            position: absolute;
+            color: var(--c3);
+            pointer-events: none;
+            z-index: 1000;
+            animation: toCart 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes toCart {
+            0% { transform: scale(1) rotate(0); opacity: 1; }
+            100% { 
+                top: -500px; /* Approximate header pos */
+                left: 100px;
+                transform: scale(0.2) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        #order-section {
+            background: rgba(0,0,0,0.5);
+            border-radius: 40px;
+            padding: 60px;
+            max-width: 800px;
+            margin: 100px auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: .3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--c1);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 15px rgba(62,243,255,0.2);
+        }
+
+        .delay-notice {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(37, 211, 102, 0.1);
+            border-radius: 20px;
+            border: 1px dashed #25D366;
+            text-align: center;
+        }
+
+        .whatsapp-delay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .whatsapp-delay-btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 60px 8%;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 30px;
+            transition: .3s;
+            opacity: 0.7;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+
+        .fa-youtube:hover { color: #ff0000; }
+        .fa-tiktok:hover { color: #fff; }
+        .fa-instagram:hover { color: #e1306c; }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0 4%; height: 80px; }
+            .hero h1 { font-size: 45px; }
+            section { padding: 60px 5%; }
+            #order-section { padding: 30px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
+
+<header>
+    <div class="logo" onclick="window.scrollTo(0,0)">
+        <div class="logo-grade">GRADE</div>
+        <div class="arrow"></div>
+        <div class="logo-top">TOP</div>
+    </div>
+    <div style="display: flex; align-items: center;">
+        <nav>
+            <a href="#services">الخدمات</a>
+            <a href="#order-section">التواصل</a>
+        </nav>
+        <div class="cart-wrapper" onclick="go('#order-section')">
+            <i class="fa-solid fa-cart-shopping cart-icon"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>نرفع مشروعك</h1>
+        <div class="sub-title">لأقصى مستوى من الاحترافية</div>
+        <p>نحن لا نصمم فقط، بل نبني مستقبلاً رقمياً متكاملاً. من الفكرة إلى التنفيذ، نحن شركاؤك في النجاح الحقيقي.</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn primary" onclick="go('#order-section')">
+                <i class="fa-solid fa-rocket"></i> ابدأ رحلتك الآن
+            </button>
+            <button class="btn secondary" onclick="go('#services')">
+                اكتشف خدماتنا
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <h2>خدماتنا المتميزة</h2>
+    <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="card">
+            <div class="info-btn" onclick="toggleDesc(this)">i</div>
+            <i class="fa-solid fa-laptop-code main-icon"></i>
+            <h3>تصميم المواقع</h3>
+            <p>مواقع عصرية، سريعة، ومتوافقة مع جميع الأجهزة.</p>
+            <div class="desc-box">
+                <p>نحول رؤيتك إلى واقع رقمي مبهر يجذب العملاء من النظرة الأولى.</p>
+                <button class="add-to-cart" onclick="addToCart('تصميم مواقع', this)">
+                    <i class="fa-solid fa-plus"></i> أضف للسلة
+                </button>
+            </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="card">
+            <div class="info-btn" onclick="toggleDesc(this)">i</div>
+            <i class="fa-solid fa-pen-nib main-icon"></i>
+            <h3>صناعة المحتوى</h3>
+            <p>قصص تسويقية تجبر العميل على الشراء.</p>
+            <div class="desc-box">
+                <p>نكتب لك نصوصاً وقصصاً تلمس مشاعر جمهورك وتحولهم لمشترين أوفياء.</p>
+                <button class="add-to-cart" onclick="addToCart('بيع قصص', this)">
+                    <i class="fa-solid fa-plus"></i> أضف للسلة
+                </button>
+            </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="card">
+            <div class="info-btn" onclick="toggleDesc(this)">i</div>
+            <i class="fa-solid fa-palette main-icon"></i>
+            <h3>الهوية البصرية</h3>
+            <p>تصميم براند كامل يعبر عن قوة مشروعك.</p>
+            <div class="desc-box">
+                <p>شعار، ألوان، وخطوط تميزك عن منافسيك وتجعل براندك لا يُنسى.</p>
+                <button class="add-to-cart" onclick="addToCart('هوية بصرية', this)">
+                    <i class="fa-solid fa-plus"></i> أضف للسلة
+                </button>
+            </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="card">
+            <div class="info-btn" onclick="toggleDesc(this)">i</div>
+            <i class="fa-solid fa-chart-line main-icon"></i>
+            <h3>التسويق الرقمي</h3>
+            <p>استراتيجيات ذكية لنمو سريع ومستدام.</p>
+            <div class="desc-box">
+                <p>ندير حملاتك الإعلانية ونضمن لك أعلى عائد على الاستثمار.</p>
+                <button class="add-to-cart" onclick="addToCart('تسويق رقمي', this)">
+                    <i class="fa-solid fa-plus"></i> أضف للسلة
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="order-section">
+    <h2>تأكيد طلبك</h2>
+    <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+            <input type="text" id="cust_name" placeholder="اسمك الكريم" required>
+            <input type="email" id="cust_email" placeholder="بريدك الإلكتروني" required>
+            <textarea id="cust_msg" rows="5" placeholder="ما هي تفاصيل مشروعك أو الخدمات التي اخترتها؟"></textarea>
+            <button class="btn primary" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-paper-plane"></i> إرسال الطلب الآن
+            </button>
+        </div>
+    </form>
+
+    <div class="delay-notice">
+        <p>إذا واجهت تأخراً في الرد، يمكنك مراسلتنا مباشرة:</p>
+        <a href="https://wa.me/201556242150?text=واجهت تأخر في الرد" target="_blank" class="whatsapp-delay-btn">
+            <i class="fa-brands fa-whatsapp"></i> اضغط هنا للمراسلة الفورية
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>تابعنا على منصاتنا</p>
+    <div class="social-links">
+        <a href="https://www.youtube.com/@TOP_GRADE_SHOP" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://tiktok.com/@top_grade_shop" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.instagram.com/top.grade.shop" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+    <p style="margin-top: 40px; opacity: 0.5; font-size: 14px;">© 2026 TOP GRADE – جميع الحقوق محفوظة</p>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/201145914852" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+    let cart = [];
+    const cartCountEl = document.getElementById('cartCount');
+
+    function go(id) {
+        document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleDesc(el) {
+        const box = el.parentElement.querySelector('.desc-box');
+        box.classList.toggle('show');
+    }
+
+    function addToCart(service, btn) {
+        // Add to array
+        cart.push(service);
+        cartCountEl.innerText = cart.length;
+
+        // Visual Feedback (Star Animation)
+        const star = document.createElement('i');
+        star.className = 'fa-solid fa-star shooting-star';
+        
+        // Position star at button click
+        const rect = btn.getBoundingClientRect();
+        star.style.top = (rect.top + window.scrollY) + 'px';
+        star.style.left = rect.left + 'px';
+        
+        document.body.appendChild(star);
+
+        // Remove star after animation
+        setTimeout(() => star.remove(), 1000);
+
+        // Update Textarea in form
+        const msgArea = document.getElementById('cust_msg');
+        msgArea.value = "الخدمات المختارة: \n- " + cart.join('\n- ');
+
+        // Move to order section
+        setTimeout(() => go('#order-section'), 800);
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('cust_name').value;
+        const email = document.getElementById('cust_email').value;
+        const msg = document.getElementById('cust_msg').value;
+
+        const text = `طلب جديد من الموقع:\n\nالاسم: ${name}\nالبريد: ${email}\nالطلب: ${msg}`;
+        const
